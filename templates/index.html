@@ -1,121 +1,152 @@
-{% extends "base.html" %} {% block content %} {%- set projects =
-load_data(path="content/projects.json") -%}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * { box-sizing: border-box; }
 
-<div class="va-head">
-    <div class="va-eyebrow">
-        <span class="va-eyebrow__led"></span>
-        <span class="va-eyebrow__text">Brooklyn · Senior SWE · Meta</span>
-    </div>
-    <div class="hero">
-        <h1>Hi, I'm Diego. I build software!</h1>
-        <p class="hero__lede">
-            I'm a Senior software engineer on Meta's Accounts Center team &amp;
-            working on infrastrcuture and full stack projects that impact every
-            single of Meta's Family of Apps and VR Devices. surfaces. On
-            off-hours I use Rust for web, embedded, and whatever small personal
-            tool solves a personal problem.
-        </p>
-        <div class="hero__meta">
-            <span class="tag"
-                ><span class="led ok"></span> Available for chats</span
-            >
-            <span class="tag tag--teal">Rust · WebAssembly</span>
-            <span class="tag tag--amber">Embedded</span>
-        </div>
-    </div>
-</div>
+        body {
+            margin : 0;
+            background : #000 ;
+            color: #f5ebd7;
+            font-family: monospace;
+        }
 
-{{ section.content | safe }} {%- if section.extra.now_date %}
-<div class="va-now">
-    <div class="va-now__title">Now · {{ section.extra.now_date }}</div>
-    <div class="va-now__body">
-        {%- if section.extra.now_building %}
-        <p>
-            <span class="va-now__tag"
-                ><span class="led live"></span>Building</span
-            >{{ section.extra.now_building }}
-        </p>
-        {%- endif %} {%- if section.extra.now_reading %}
-        <p>
-            <span class="va-now__tag"><span class="led ok"></span>Reading</span
-            >{{ section.extra.now_reading }}
-        </p>
-        {%- endif %} {%- if section.extra.now_paused %}
-        <p>
-            <span class="va-now__tag"><span class="led warn"></span>Paused</span
-            >{{ section.extra.now_paused }}
-        </p>
-        {%- endif %}
-    </div>
-</div>
-{%- endif %}
+        .title {
+            padding : 1em;
+        }
 
-<section style="margin-bottom: 48px">
-    <div class="section-head">
-        <span class="section-head__label">§ 01 · Background</span>
-        <span class="section-head__rule"></span>
-        <span class="section-head__meta">READ · 2 MIN</span>
-    </div>
-    {%- if section.extra.background_p1 %}
-    <p>{{ section.extra.background_p1 }}</p>
-    {%- endif %} {%- if section.extra.background_p2 %}
-    <p>{{ section.extra.background_p2 }}</p>
-    {%- endif %}
-</section>
+        .room {
+              position: relative;
+              aspect-ratio: 1200 / 675;
+              isolation: isolate;
+        }
+        .room > img {
+              display: block;
+              width: 100%;
+              height: 100%;
+            }
+            .hotspot {
+                  position: absolute;
+                  display: grid;
+                  place-items: center;
+                  border-radius: 4px;
+                  color: #fff;
+                  text-decoration: none;
+                }
 
-{%- if projects %}
-<section>
-    <div class="section-head">
-        <span class="section-head__label">§ 02 · Personal projects</span>
-        <span class="section-head__rule"></span>
-        <span class="section-head__meta">0{{ projects | length }} ITEMS</span>
+            .computer {
+                 left: 42%;
+                 top: 17%;
+                 width: 16%;
+                 height: 26%;
+                 z-index: 2;
+               }
+
+               .pegboard {
+                   left: 53%;
+                   top: 1%;
+                   width: 25%;
+                   height: 29%;
+                   z-index: 1;
+                 }
+
+                 .mailbox {
+                   left: 69%;
+                   top: 24%;
+                   width: 16%;
+                   height: 24%;
+                   z-index: 2;
+                 }
+
+                 .hotspot span {
+                   padding: 6px 10px;
+                   background: #000;
+                   border: 1px solid currentColor;
+                   opacity: 0;
+                 }
+
+                 .hotspot:hover,
+                 .hotspot:focus-visible {
+                   outline: 2px dashed #ffcf75;
+                   outline-offset: 3px;
+                 }
+
+                 .hotspot:hover span,
+                 .hotspot:focus-visible span {
+                   opacity: 1;
+                 }
+
+                 .text-nav {
+                   display: flex;
+                   flex-wrap: wrap;
+                   justify-content: center;
+                   gap: 24px;
+                   margin-block: 16px 48px;
+                 }
+
+                 .text-nav a {
+                   color: inherit;
+                   padding: 8px;
+                 }
+
+                 .page-section {
+                   max-width: 65ch;
+                   margin: 48px auto;
+                 }
+    </style>
+</head>
+
+<body>
+  <main>
+    <h1 class = "title" >Diego's Corner </h1>
+
+    <div class="room">
+      <img
+        src="{{ get_url(path='images/room_dithered.png') }}"
+        width="1200"
+        height="675"
+        alt="A collaged workspace with a film camera, plant,
+             computer, pegboard, coat stand, and mailbox."
+      >
+
+      <a class="hotspot computer"
+         href="{{ get_url(path='blog/') }}"
+         aria-label="Read my blog">
+        <span>Blog</span>
+      </a>
+
+      <a class="hotspot pegboard"
+         href="#projects"
+         aria-label="Explore my projects">
+        <span>Projects</span>
+      </a>
+
+      <a class="hotspot mailbox"
+         href="#contact"
+         aria-label="Contact me">
+        <span>Contact</span>
+      </a>
     </div>
-    <div class="va-projects">
-        {%- for project in projects %}
-        <article class="project-card">
-            {%- if project.image %}
-            <div class="project-card__media">
-                <img
-                    src="{{ project.image }}"
-                    alt="{{ project.title }}"
-                    loading="lazy"
-                />
-            </div>
-            {%- endif %}
-            <div class="project-card__body">
-                <div class="project-card__tags">
-                    {%- if project.demo_url %}
-                    <span class="tag tag--accent"
-                        ><span class="led"></span> Live demo</span
-                    >
-                    {%- endif %} {%- for tech in project.tech_stack |
-                    default(value=[]) %}
-                    <span class="tag">{{ tech }}</span>
-                    {%- endfor %}
-                </div>
-                <h3 class="project-card__title">{{ project.title }}</h3>
-                <p class="project-card__desc">{{ project.description }}</p>
-                <div class="project-card__meta">
-                    <span>{{ project.year | default(value="") }}</span>
-                    {%- if project.demo_url %}
-                    <a
-                        href="{{ project.demo_url }}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        >View →</a
-                    >
-                    {%- elif project.github_url %}
-                    <a
-                        href="{{ project.github_url }}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        >View →</a
-                    >
-                    {%- endif %}
-                </div>
-            </div>
-        </article>
-        {%- endfor %}
-    </div>
-</section>
-{%- endif %} {% endblock content %}
+
+    <nav class="text-nav" aria-label="Main navigation">
+      <a href="{{ get_url(path='blog/') }}">Blog</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <section class="page-section" id="projects">
+      <h2>Projects</h2>
+      Currrently rebuilding ...
+    </section>
+
+    <section class="page-section" id="contact">
+      <h2>Contact</h2>
+      TODO...
+    </section>
+  </main>
+</body>
+
+
+</html>
